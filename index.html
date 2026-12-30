@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,47 +7,49 @@
 <title>Surprise</title>
 <style>
 body {
-  background: #111;
+  background: black;
   color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding-top: 150px;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
 }
 button {
-  background: #ff4081;
-  color: white;
+  background: white;
+  color: black;
   border: none;
-  padding: 18px 30px;
+  padding: 22px 35px;
+  font-size: 22px;
   border-radius: 12px;
-  font-size: 20px;
-  cursor: pointer;
 }
-h1 { font-size: 28px; }
 </style>
 </head>
 <body>
 
-<h1>Une surprise t'attend 👀</h1>
-<button onclick="surprise()">CLIQUE ICI 😂</button>
-<h1 id="message"></h1>
+<button onclick="surprise()">APPUIE ICI</button>
 
 <script>
+let audio;
+let timer;
+
 function surprise() {
-  document.getElementById("message").innerText = "BOOOOIIING 😂";
+  if (audio) return;
 
-  const audio = new AudioContext();
-  [440, 660, 330, 880].forEach((freq, i) => {
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
+  audio = new Audio(
+    "https://actions.google.com/sounds/v1/human_voices/woman_screaming.ogg"
+  );
 
-    oscillator.frequency.value = freq;
-    oscillator.connect(gain);
-    gain.connect(audio.destination);
+  audio.volume = 1;
+  audio.loop = true;
+  audio.play();
 
-    gain.gain.value = 0.15;
-    oscillator.start(audio.currentTime + i * 0.2);
-    oscillator.stop(audio.currentTime + i * 0.2 + 0.2);
-  });
+  timer = setTimeout(() => {
+    audio.pause();
+    audio.currentTime = 0;
+    audio = null;
+  }, 120000);
 }
 </script>
 
