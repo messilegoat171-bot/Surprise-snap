@@ -4,76 +4,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Surprise</title>
+<title>Réclamer</title>
 <style>
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  height: 100vh;
-  background: #080808;
+  background: #111;
   color: white;
   font-family: Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   text-align: center;
 }
-main { padding: 25px; }
+header {
+  background: #fffc00;
+  color: black;
+  padding: 22px;
+  font-size: 25px;
+  font-weight: bold;
+}
+main {
+  padding: 65px 22px;
+}
 h1 { font-size: 28px; }
-p { color: #aaa; }
+p { color: #ccc; }
+button {
+  background: #fffc00;
+  color: black;
+  border: none;
+  border-radius: 30px;
+  padding: 19px 45px;
+  font-size: 19px;
+  font-weight: bold;
+  margin-top: 35px;
+  cursor: pointer;
+}
+button:active { transform: scale(.95); }
 </style>
 </head>
 <body>
+
+<header>Surprise !</header>
+
 <main>
-<h1>Chargement...</h1>
-<p>Patiente un instant 👀</p>
+<h1>🎁 Une récompense t'attend !</h1>
+<p>Appuie sur le bouton pour réclamer ta surprise.</p>
+
+<button onclick="surprise()">RÉCLAMER</button>
+
+<audio id="son" src="scream.mp3"></audio>
 </main>
 
 <script>
-const ctx = new (window.AudioContext || window.webkitAudioContext)();
-
-function playSound() {
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-
-  osc.type = "sawtooth";
-  osc.frequency.value = 650;
-  gain.gain.value = 0.06;
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start();
-  osc.stop(ctx.currentTime + 0.4);
+function surprise() {
+  const son = document.getElementById("son");
+  son.currentTime = 0;
+  son.play();
 }
-
-async function start() {
-  try {
-    await ctx.resume();
-
-    document.querySelector("main").innerHTML =
-      "<h1> SURPRISE 😂 </h1><p>Tu t'es fait avoir !</p>";
-
-    playSound();
-
-    const interval = setInterval(() => {
-      if (ctx.state === "running") playSound();
-    }, 650);
-
-    setTimeout(() => clearInterval(interval), 120000);
-  } catch (e) {
-    document.querySelector("main").innerHTML =
-      "<h1>Surprise 😂</h1><p>Touche l'écran pour lancer le son !</p>";
-  }
-}
-
-start();
-
-document.addEventListener("pointerdown", () => {
-  if (ctx.state !== "running") {
-    start();
-  }
-}, { once: true });
 </script>
+
 </body>
 </html>
