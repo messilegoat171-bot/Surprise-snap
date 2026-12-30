@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding-top: 150px;
+}
+button {
+  background: #ff4081;
+  color: white;
+  border: none;
+  padding: 18px 30px;
+  border-radius: 12px;
+  font-size: 20px;
+  cursor: pointer;
+}
+h1 { font-size: 28px; }
+</style>
+</head>
+<body>
+
+<h1>Une surprise t'attend 👀</h1>
+<button onclick="surprise()">CLIQUE ICI 😂</button>
+<h1 id="message"></h1>
+
+<script>
+function surprise() {
+  document.getElementById("message").innerText = "BOOOOIIING 😂";
+
+  const audio = new AudioContext();
+  [440, 660, 330, 880].forEach((freq, i) => {
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.frequency.value = freq;
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    gain.gain.value = 0.15;
+    oscillator.start(audio.currentTime + i * 0.2);
+    oscillator.stop(audio.currentTime + i * 0.2 + 0.2);
+  });
+}
+</script>
+
+</body>
+</html>
