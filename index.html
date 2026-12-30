@@ -9,55 +9,73 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #111;
+  background: #080808;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
 }
 header {
-  background: #fffc00;
-  color: black;
-  padding: 22px;
+  background: #171717;
+  padding: 18px;
   font-size: 25px;
   font-weight: bold;
 }
-main {
-  padding: 65px 22px;
-}
-h1 { font-size: 28px; }
-p { color: #ccc; }
+main { margin-top: 100px; padding: 20px; }
 button {
   background: #fffc00;
   color: black;
-  border: none;
-  border-radius: 30px;
-  padding: 19px 45px;
-  font-size: 19px;
+  border: 0;
+  border-radius: 12px;
+  padding: 18px 45px;
+  font-size: 21px;
   font-weight: bold;
-  margin-top: 35px;
-  cursor: pointer;
 }
 button:active { transform: scale(.95); }
 </style>
 </head>
 <body>
 
-<header>Surprise !</header>
+<header>👻 Snap</header>
 
 <main>
-<h1>🎁 Une récompense t'attend !</h1>
-<p>Appuie sur le bouton pour réclamer ta surprise.</p>
-
-<button onclick="surprise()">RÉCLAMER</button>
-
-<audio id="son" src="scream.mp3"></audio>
+<h2>Tu as reçu une récompense !</h2>
+<p>Appuie ci-dessous pour la réclamer.</p>
+<button onclick="scare()">Réclamer</button>
+<p id="message"></p>
 </main>
 
 <script>
-function surprise() {
-  const son = document.getElementById("son");
-  son.currentTime = 0;
-  son.play();
+function scare() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioContext();
+
+  document.getElementById("message").textContent =
+    "SURPRISE !!! 😱";
+
+  // Cri synthétique d'horreur
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = "sawtooth";
+  osc.frequency.setValueAtTime(900, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(
+    180, ctx.currentTime + 1.8
+  );
+
+  gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.35, ctx.currentTime + 0.08
+  );
+  gain.gain.setValueAtTime(0.35, ctx.currentTime + 1.3);
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001, ctx.currentTime + 2.2
+  );
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start();
+  osc.stop(ctx.currentTime + 2.2);
 }
 </script>
 
